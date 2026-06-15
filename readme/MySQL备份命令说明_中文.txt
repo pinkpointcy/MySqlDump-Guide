@@ -1,0 +1,63 @@
+MySQL 备份命令使用说明
+
+一、基础备份流程
+
+1. 创建备份文件夹
+mkdir D:\backup\mysql
+
+2. 执行备份命令
+mysqldump -u root -p 数据库名 > D:\backup\mysql\备份文件名.sql
+
+3. 检查备份文件
+dir D:\backup\mysql\
+
+
+二、连接参数说明
+
+本地备份（默认）
+mysqldump -u root -p mybatis > D:\backup\mysql\mybatis.sql
+
+远程备份（指定IP和端口）
+mysqldump -h 192.168.1.100 -P 3306 -u root -p mybatis > D:\backup\mysql\mybatis.sql
+
+密码直接写入（仅测试用，不安全）
+mysqldump -u root -pMyPass@2026 mybatis > D:\backup\mysql\mybatis.sql
+
+
+三、备份内容控制
+
+只备份表结构（不含数据）
+mysqldump -u root -p --no-data mybatis > D:\backup\mysql\mybatis_struct.sql
+
+只备份数据（不含表结构）
+mysqldump -u root -p --no-create-info mybatis > D:\backup\mysql\mybatis_data.sql
+
+备份多个数据库
+mysqldump -u root -p --databases mybatis test_db > D:\backup\mysql\multi_db.sql
+
+备份所有数据库（包含系统库，谨慎使用）
+mysqldump -u root -p --all-databases > D:\backup\mysql\all_db.sql
+
+备份指定表（例：只备份users和orders表）
+mysqldump -u root -p mybatis users orders > D:\backup\mysql\mybatis_tables.sql
+
+
+四、性能与优化参数
+
+InnoDB引擎推荐（不加锁，不影响业务运行）
+mysqldump -u root -p --single-transaction mybatis > D:\backup\mysql\mybatis.sql
+
+大表备份必备（逐行读取，不占用大量内存）
+mysqldump -u root -p --quick mybatis > D:\backup\mysql\mybatis.sql
+
+日常备份推荐组合
+mysqldump -u root -p --single-transaction --quick mybatis > D:\backup\mysql\mybatis.sql
+
+
+五、编码与兼容性
+
+指定字符集（防止中文乱码）
+mysqldump -u root -p --default-character-set=utf8mb4 mybatis > D:\backup\mysql\mybatis.sql
+
+BLOB字段备份（防止二进制数据乱码）
+mysqldump -u root -p --hex-blob mybatis > D:\backup\mysql\mybatis.sql

@@ -1,0 +1,64 @@
+MySQL Backup Command Guide
+
+
+1. Basic Backup Procedure
+
+1. Create backup directory
+mkdir D:\backup\mysql
+
+2. Run backup command
+mysqldump -u root -p database_name > D:\backup\mysql\backup_filename.sql
+
+3. Verify backup file
+dir D:\backup\mysql\
+
+
+2. Connection Parameters
+
+Local Backup (default)
+mysqldump -u root -p mybatis > D:\backup\mysql\mybatis.sql
+
+Remote Backup (specify IP and port)
+mysqldump -h 192.168.1.100 -P 3306 -u root -p mybatis > D:\backup\mysql\mybatis.sql
+
+Password in command (testing only, NOT secure)
+mysqldump -u root -pMyPass@2026 mybatis > D:\backup\mysql\mybatis.sql
+
+
+3. Backup Content Control
+
+Structure only (no data)
+mysqldump -u root -p --no-data mybatis > D:\backup\mysql\mybatis_struct.sql
+
+Data only (no table structure)
+mysqldump -u root -p --no-create-info mybatis > D:\backup\mysql\mybatis_data.sql
+
+Backup multiple databases
+mysqldump -u root -p --databases mybatis test_db > D:\backup\mysql\multi_db.sql
+
+Backup all databases (includes system databases, use with caution)
+mysqldump -u root -p --all-databases > D:\backup\mysql\all_db.sql
+
+Backup specific tables (example: users and orders tables only)
+mysqldump -u root -p mybatis users orders > D:\backup\mysql\mybatis_tables.sql
+
+
+4. Performance & Optimization
+
+Recommended for InnoDB (no locking, no business interruption)
+mysqldump -u root -p --single-transaction mybatis > D:\backup\mysql\mybatis.sql
+
+Required for large tables (row-by-row read, low memory usage)
+mysqldump -u root -p --quick mybatis > D:\backup\mysql\mybatis.sql
+
+Recommended daily backup combination
+mysqldump -u root -p --single-transaction --quick mybatis > D:\backup\mysql\mybatis.sql
+
+
+5. Encoding & Compatibility
+
+Specify character set (prevent Chinese garbled text)
+mysqldump -u root -p --default-character-set=utf8mb4 mybatis > D:\backup\mysql\mybatis.sql
+
+BLOB field backup (prevent binary data corruption)
+mysqldump -u root -p --hex-blob mybatis > D:\backup\mysql\mybatis.sql
